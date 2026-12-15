@@ -1,12 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nikki ✦</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;color:white;background:#100c22;
+ font-family:system-ui,sans-serif;
+ min-height:100svh;display:grid;place-items:center;
+ overflow-x:hidden;padding:65px 16px
+}
+.sky{
+ position:fixed;inset:0;z-index:-3;
+ background:linear-gradient(#100c2c,#523c89 34%,
+ #c272a5 53%,#ffad83 62%,#573b82 64%,#110f2d);
+ transition:filter 1s
+}
+.sun{
+ position:absolute;top:48%;left:77%;
+ width:110px;aspect-ratio:1;border-radius:50%;
+ background:#ffddae;
+ box-shadow:0 0 80px 35px #ff956577
+}
+.mountains{
+ position:absolute;bottom:36%;width:100%;height:30%;
+ background:linear-gradient(#674376,#271c4c);
+ clip-path:polygon(0 20%,12% 48%,21% 29%,34% 66%,
+ 44% 45%,56% 77%,68% 55%,77% 83%,91% 30%,100% 52%,
+ 100% 100%,0 100%)
+}
+.lake{
+ position:absolute;inset:64% 0 0;
+ background:repeating-linear-gradient(178deg,
+ transparent 0 7px,#fbbbb215 8px,transparent 10px),
+ radial-gradient(ellipse at 80% 0%,#ffa98488,transparent 36%);
+ background-size:120% 130%;
+ animation:waves 12s ease-in-out infinite alternate
+}
+@keyframes waves{to{background-position:60px 30px}}
+canvas{
+ position:fixed;inset:0;pointer-events:none;z-index:-1
+}
+.card{
+ width:min(420px,100%);padding:34px 26px;
+ text-align:center;border-radius:34px;
+ background:linear-gradient(145deg,#24193688,#130e2899);
+ border:1px solid #ffffff35;
+ backdrop-filter:blur(24px);
+ -webkit-backdrop-filter:blur(24px);
+ box-shadow:0 30px 100px #10051c66;
+ transition:transform .2s;
+ animation:appear 1s ease-out
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px)}
+}
+.avatar{
+ width:105px;height:105px;border-radius:50%;
+ border:3px solid #e9deff;
+ box-shadow:0 0 35px #c7a5ff77;
+ object-fit:cover
+}
+h1{
+ font-size:44px;letter-spacing:-2px;
+ margin:12px 0 4px;font-weight:800;
+ background:linear-gradient(90deg,#fff,#dcbcff,#ffccbc,#fff);
+ background-size:300%;
+ background-clip:text;-webkit-background-clip:text;
+ color:transparent;animation:shine 6s linear infinite
+}
+@keyframes shine{to{background-position:300%}}
+.bio{font-size:14px;color:#f0e6ff;margin:8px}
+.location{
+ font-size:11px;color:#e1d2ed;letter-spacing:2px;
+ margin:16px 0 22px
+}
+a,button{
+ text-decoration:none;color:white;
+ font:inherit;cursor:pointer
+}
+.discord{
+ display:flex;align-items:center;gap:13px;
+ padding:13px 17px;border-radius:19px;
+ background:#ffffff0d;border:1px solid #ffffff20;
+ text-align:left;transition:.3s
+}
+.discord:hover{background:#ffffff20}
+.discord img{width:45px;height:45px;border-radius:50%}
+.discord strong{font-size:14px}
+#activity{font-size:12px;color:#ded3ee;margin-top:4px}
+#dot{
+ width:10px;height:10px;border-radius:50%;
+ background:#999;margin-left:auto
+}
+.links{
+ display:flex;justify-content:center;
+ gap:12px;margin:23px 0;flex-wrap:wrap
+}
+.links a{
+ padding:11px 16px;border-radius:30px;
+ border:1px solid #ffffff25;
+ background:#ffffff0c;font-size:13px;
+ transition:.3s
+}
+.links a:hover{
+ transform:translateY(-5px);
+ background:#d9c1ff33;
+ box-shadow:0 8px 25px #ab75ff44
+}
+iframe{width:100%;height:82px;border:0;border-radius:14px}
+.footer{
+ margin-top:18px;font-size:10px;
+ letter-spacing:3px;color:#dbcaf2
+}
+#theme{
+ position:fixed;right:22px;top:22px;
+ width:44px;height:44px;border-radius:50%;
+ border:1px solid #ffffff35;
+ background:#ffffff17;font-size:20px
+}
+.night .sky{filter:brightness(.42) hue-rotate(22deg)}
+#intro{
+ position:fixed;inset:0;z-index:10;
+ display:grid;place-items:center;
+ background:#0b0818ed;
+ backdrop-filter:blur(15px);
+ transition:opacity .7s;text-align:center
+}
+#intro button{
+ border:1px solid #ffffff45;
+ border-radius:40px;background:#ffffff0c;
+ padding:17px 35px;font-size:14px;
+ letter-spacing:3px;transition:.3s
+}
+#intro button:hover{background:#c9a7ff33}
+#intro p{color:#bea8d9;font-size:12px;letter-spacing:5px}
+#cursor{
+ position:fixed;pointer-events:none;
+ width:9px;height:9px;border-radius:50%;
+ background:#fff;box-shadow:0 0 17px #dbabff;
+ z-index:20;display:none
+}
+@media(pointer:fine){
+ body,a,button{cursor:none}
+ #cursor{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
-  <marquee>Portfolio</marquee>
+<div class="sky">
+ <div class="sun"></div>
+ <div class="mountains"></div>
+ <div class="lake"></div>
+</div>
+<canvas id="stars"></canvas>
+<div id="cursor"></div>
+
+<div id="intro">
+ <div>
+  <p>✦ MIDNIGHT MEMORIES ✦</p>
+  <button id="enter">click to enter</button>
+ </div>
+</div>
+
+<button id="theme" aria-label="Change theme">☾</button>
+
+<main class="card">
+ <img class="avatar"
+ src="https://github.com/nikkikharkwal.png"
+ alt="Nikki">
+
+ <h1>nikki ✦</h1>
+ <div class="bio">debí tirar más fotos.</div>
+ <div class="location">⌖ SOMEWHERE ON EARTH</div>
+
+ <a class="discord"
+ href="https://discord.com/users/731803779296395305"
+ target="_blank" rel="noopener">
+  <img id="discordAvatar"
+  src="https://cdn.discordapp.com/embed/avatars/0.png"
+  alt="">
+  <div>
+   <strong>nikki_kharkwal</strong>
+   <div id="activity">View Discord profile</div>
+  </div>
+  <span id="dot"></span>
+ </a>
+
+ <div class="links">
+  <a href="https://github.com/nikkikharkwal">GitHub ↗</a>
+  <a href="https://guns.lol/kharkwal">Guns.lol ↗</a>
+  <a href="https://seatsnap.onrender.com/">SeatSnap ↗</a>
+ </div>
+
+ <iframe
+ title="DtMF — Bad Bunny"
+ src="https://open.spotify.com/embed/track/3sK8wGT43QFpWrvNQsrQya?theme=0"
+ allow="autoplay; encrypted-media; fullscreen; picture-in-picture">
+ </iframe>
+
+ <div class="footer">MADE OF LATE NIGHTS ✧</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+$('#enter').onclick=()=>{
+ $('#intro').style.opacity=0;
+ setTimeout(()=>$('#intro').remove(),700);
+};
+
+$('#theme').onclick=()=>{
+ document.body.classList.toggle('night');
+ $('#theme').textContent=
+ document.body.classList.contains('night')?'☀':'☾';
+};
+
+const canvas=$('#stars');
+const ctx=canvas.getContext('2d');
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+addEventListener('resize',resize);
+
+const stars=Array.from({length:160},()=>({
+ x:Math.random(),y:Math.random(),
+ r:Math.random()*1.7+.3,
+ t:Math.random()*6
+}));
+
+let trail=[];
+
+addEventListener('pointermove',e=>{
+ $('#cursor').style.left=e.clientX+'px';
+ $('#cursor').style.top=e.clientY+'px';
+ if(!reduced)trail.push({
+ x:e.clientX,y:e.clientY,life:1
+ });
+});
+
+function draw(t){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ for(const s of stars){
+  ctx.fillStyle='#fff1df';
+  ctx.globalAlpha=.45+.4*Math.sin(t*.001+s.t);
+  ctx.beginPath();
+  ctx.arc(s.x*canvas.width,s.y*canvas.height,
+  s.r,0,Math.PI*2);
+  ctx.fill();
+ }
+ trail=trail.filter(p=>p.life>0);
+ for(const p of trail){
+  ctx.globalAlpha=p.life;
+  ctx.fillStyle='#e9caff';
+  ctx.fillRect(p.x,p.y,3,3);
+  p.life-=.035;
+  p.y+=.5;
+ }
+ ctx.globalAlpha=1;
+ if(!reduced)requestAnimationFrame(draw);
+}
+draw(0);
+
+const card=$('.card');
+card.addEventListener('pointermove',e=>{
+ if(reduced||e.pointerType!=='mouse')return;
+ const r=card.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5;
+ const y=(e.clientY-r.top)/r.height-.5;
+ card.style.transform=
+ `perspective(900px) rotateX(${-y*9}deg)
+ rotateY(${x*9}deg)`;
+});
+card.onpointerleave=()=>card.style.transform='none';
+
+async function discord(){
+ try{
+  const res=await fetch(
+  'https://api.lanyard.rest/v1/users/731803779296395305');
+  const result=await res.json();
+  if(!result.success)return;
+  const d=result.data;
+  const colors={
+   online:'#55e699',idle:'#ffc768',
+   dnd:'#ff6060',offline:'#999'
+  };
+  $('#dot').style.background=colors[d.discord_status];
+  $('#activity').textContent=d.listening_to_spotify
+   ?'♫ '+d.spotify.song
+   :d.activities.find(a=>a.type===0)?.name
+   ||d.discord_status;
+  const u=d.discord_user;
+  if(u.avatar){
+   $('#discordAvatar').src=
+   `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png`;
+  }
+ }catch{}
+}
+discord();
+setInterval(discord,30000);
+
+const titles=['nikki ✦','midnight memories','☾ kharkwal'];
+let i=0;
+if(!reduced)setInterval(()=>{
+ document.title=titles[++i%titles.length];
+},3500);
+</script>
 </body>
 </html>
